@@ -11,12 +11,32 @@ namespace WebApplication1
     {
         protected void Page_Load(object sender, EventArgs e)
         {
-
+            string customerDetails = GetCustomerDetails("123");
+            Response.Write(customerDetails);
         }
 
         public string GetCustomerDetails(string customerId)
         {
-            return "Test Customer";
+            if (string.IsNullOrEmpty(customerId))
+            {
+                return "Invalid Customer ID";
+            }
+
+            switch (customerId)
+            {
+                case "1":
+                    return "Test Customer 1";
+                case "2":
+                    return "Test Customer 2";
+                case "3":
+                    return "Test Customer 3";
+                case "4":
+                    return "Test Customer 4";
+                case "5":
+                    return "Test Customer 5";
+                default:
+                    return "Test Customer";
+            }
         }
     }
 }
